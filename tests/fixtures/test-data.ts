@@ -4,7 +4,7 @@
 
 export const testUser = {
   email: process.env.TEST_USER_EMAIL || 'test@schedula.dev',
-  password: process.env.TEST_USER_PASSWORD || 'Test123!@#',
+  password: process.env.TEST_USER_PASSWORD || 'Test123!@!',
   firstName: process.env.TEST_USER_FIRST_NAME || 'Test',
   lastName: process.env.TEST_USER_LAST_NAME || 'User',
 };

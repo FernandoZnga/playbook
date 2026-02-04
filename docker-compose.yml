@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.58.1-noble
+    container_name: playbook-tests
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - BASE_URL=${BASE_URL:-http://host.docker.internal:5173}
+      - API_URL=${API_URL:-http://host.docker.internal:3001}
+      - TEST_USER_EMAIL=${TEST_USER_EMAIL}
+      - TEST_USER_PASSWORD=${TEST_USER_PASSWORD}
+      - TEST_USER_FIRST_NAME=${TEST_USER_FIRST_NAME}
+      - TEST_USER_LAST_NAME=${TEST_USER_LAST_NAME}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: npm test
+    network_mode: bridge
+
+  playwright-ui:
+    image: mcr.microsoft.com/playwright:v1.58.1-noble
+    container_name: playbook-ui
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - BASE_URL=${BASE_URL:-http://host.docker.internal:5173}
+      - API_URL=${API_URL:-http://host.docker.internal:3001}
+      - TEST_USER_EMAIL=${TEST_USER_EMAIL}
+      - TEST_USER_PASSWORD=${TEST_USER_PASSWORD}
+      - TEST_USER_FIRST_NAME=${TEST_USER_FIRST_NAME}
+      - TEST_USER_LAST_NAME=${TEST_USER_LAST_NAME}
+      - DISPLAY=${DISPLAY:-:0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    network_mode: bridge
+    profiles:
+      - ui
+    command: npm run test:ui

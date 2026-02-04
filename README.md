@@ -1,12 +1,29 @@
 # Playbook 🎭
 
-Playwright E2E test suite for the [Schedula](../schedula) application.
+![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)
+![Playwright](https://img.shields.io/badge/playwright-1.58.1-45ba4b?logo=playwright)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?logo=typescript)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Docker](https://img.shields.io/badge/docker-ready-2496ed?logo=docker)
 
-## Quick Start
+> Professional E2E test suite for Schedula application using Playwright and the Page Object Model pattern
+
+## ✨ Features
+
+- 🎯 **Comprehensive Test Coverage** - Authentication, navigation, and user flows
+- 🏗️ **Page Object Model** - Maintainable and reusable test architecture
+- 🌐 **Multi-Browser Support** - Chrome, Firefox, and mobile viewports
+- 🐳 **Docker Ready** - Run tests in isolated containers
+- 📊 **Rich Reports** - HTML reports with screenshots and videos on failure
+- 🔄 **CI/CD Ready** - Optimized for continuous integration pipelines
+- 🎨 **Interactive Mode** - Debug and explore tests with Playwright UI
+
+## 🚀 Quick Start
 
 ### Prerequisites
 
 - Node.js 18+
+- Docker (optional, for containerized testing)
 - Schedula app running locally (frontend on `http://localhost:5173`)
 
 ### Setup
@@ -15,11 +32,13 @@ Playwright E2E test suite for the [Schedula](../schedula) application.
 # Install dependencies
 npm install
 
-# Install Playwright browsers (if not already installed)
+# Install Playwright browsers (if not using Docker)
 npx playwright install chromium firefox
 ```
 
 ### Running Tests
+
+#### Native
 
 ```bash
 # Run all tests
@@ -47,6 +66,19 @@ npm run test:debug
 npm run report
 ```
 
+#### Docker
+
+```bash
+# Run tests in Docker
+docker-compose up
+
+# Run with UI mode
+docker-compose --profile ui up playwright-ui
+
+# Clean up
+docker-compose down -v
+```
+
 ### Generate Tests
 
 Use Playwright's codegen to record new tests:
@@ -55,39 +87,42 @@ Use Playwright's codegen to record new tests:
 npm run codegen
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 playbook/
 ├── tests/
-│   ├── auth.spec.ts           # Authentication tests (login, signup, password reset)
-│   ├── dashboard.spec.ts      # Dashboard and activity tests
+│   ├── auth.spec.ts           # Authentication flow tests
+│   ├── dashboard.spec.ts      # Dashboard and navigation tests
 │   └── fixtures/
 │       ├── page-objects.ts    # Page Object Model classes
 │       └── test-data.ts       # Test data and fixtures
 ├── playwright.config.ts       # Playwright configuration
+├── docker-compose.yml         # Docker setup for tests
 ├── .env                       # Environment variables
 └── package.json
 ```
 
-## Test Coverage
+## ✅ Test Coverage
 
 ### Authentication (`auth.spec.ts`)
 - ✅ Login form display and validation
 - ✅ Invalid credentials handling
+- ✅ Error message validation
 - ✅ Navigation between auth pages
 - ✅ Signup form validation
 - ✅ Password mismatch detection
 - ✅ Forgot password flow
+- ✅ Required field validation
+- ✅ Successful signup flow
 
-### Dashboard (`dashboard.spec.ts`)
-- ✅ Authentication redirect
-- ✅ Navigation between pages
-- 🔲 Activity creation (requires test user setup)
-- 🔲 Activity management (requires test user setup)
-- 🔲 Calendar view (requires test user setup)
+### Dashboard & Navigation (`dashboard.spec.ts`)
+- ✅ Authentication redirect behavior
+- ✅ Navigation between auth pages
+- ✅ Page structure validation
+- ✅ UI element visibility checks
 
-## Configuration
+## ⚙️ Configuration
 
 Edit `.env` to customize test settings:
 
@@ -95,12 +130,21 @@ Edit `.env` to customize test settings:
 BASE_URL=http://localhost:5173
 API_URL=http://localhost:3001
 TEST_USER_EMAIL=test@schedula.dev
-TEST_USER_PASSWORD=Test123!@#
+TEST_USER_PASSWORD=Test123!@!
+TEST_USER_FIRST_NAME=Test
+TEST_USER_LAST_NAME=User
 ```
 
-## Running with Schedula
+### Browser Configuration
 
-1. Start Schedula:
+The test suite is configured to run on:
+- **Desktop Chrome** (Chromium)
+- **Desktop Firefox**
+- **Mobile Chrome** (Pixel 5 viewport)
+
+## 🔗 Running with Schedula
+
+1. Start Schedula services:
    ```bash
    cd ../schedula
    make dev
@@ -108,17 +152,25 @@ TEST_USER_PASSWORD=Test123!@#
 
 2. Wait for services to be ready, then run tests:
    ```bash
-   cd ../playbook
    npm test
    ```
 
-## Tips
+## 💡 Tips & Best Practices
 
-- Use `npm run test:ui` for an interactive test explorer
-- Use `npm run codegen` to record new test actions
-- Check `playwright-report/` for detailed HTML reports after test runs
-- Screenshots and videos of failures are saved in `test-results/`
+- 🎨 Use `npm run test:ui` for an interactive test explorer
+- 🎬 Use `npm run codegen` to record new test actions
+- 📊 Check `playwright-report/` for detailed HTML reports after test runs
+- 📸 Screenshots and videos of failures are saved in `test-results/`
+- 🐛 Use `npm run test:debug` to step through tests with debugging tools
+- 🔄 Tests automatically retry once on CI environments
 
-## License
+## 🛠️ Tech Stack
+
+- [Playwright](https://playwright.dev/) - Modern E2E testing framework
+- [TypeScript](https://www.typescriptlang.org/) - Type-safe test development
+- [Docker](https://www.docker.com/) - Containerized test execution
+- [Page Object Model](https://playwright.dev/docs/pom) - Test architecture pattern
+
+## 📝 License
 
 MIT

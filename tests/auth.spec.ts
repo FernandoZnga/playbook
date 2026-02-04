@@ -51,16 +51,14 @@ test.describe('Login Page', () => {
     await expect(page).toHaveURL(/\/forgot-password/);
   });
 
-  test('should show loading state during login attempt', async ({ page }) => {
+  test('should show error message on failed login', async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
-    await loginPage.emailInput.fill(testUser.email);
-    await loginPage.passwordInput.fill(testUser.password);
-    await loginPage.loginButton.click();
+    await loginPage.login(invalidCredentials.email, invalidCredentials.password);
 
-    // Button should show loading state
-    await expect(loginPage.loginButton).toBeDisabled();
+    // Should display error message
+    await expect(loginPage.errorAlert).toContainText('Invalid credentials');
   });
 });
 
@@ -115,7 +113,7 @@ test.describe('Signup Page', () => {
     await expect(signupPage.firstNameInput).toHaveAttribute('required', '');
   });
 
-  test('should show loading state during signup attempt', async ({ page }) => {
+  test('should show success message on signup', async ({ page }) => {
     const signupPage = new SignupPage(page);
     await signupPage.goto();
 
@@ -127,8 +125,8 @@ test.describe('Signup Page', () => {
       testUser.password
     );
 
-    // Button should show loading state briefly
-    await expect(signupPage.signupButton).toBeDisabled();
+    // Should display success message
+    await expect(signupPage.successAlert).toContainText('User created successfully. Please check your email to confirm your account.');
   });
 });
 
